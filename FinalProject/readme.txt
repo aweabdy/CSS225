@@ -1,4 +1,4 @@
-===============================================================================
+s===============================================================================
  SIGNAL FROM ALA-TOO - Technical Documentation
  CSS-225 Final Project: Adventure Game Final Version
  Author: Abdyrakhman Raiapov            Date: December 1, 2026
@@ -175,7 +175,7 @@ administrator who has to maintain it.
 
  printcommon.py   DELAY, slow_print(text), chapter_title(number, title),
                   show_status(), get_choice(options), storm_check()
- challenges.py    start_engine() (3 tries, higher/lower hints),
+ challenges.py    start_engine() (4 tries, higher/lower hints),
                   RIDDLES list, clean_answer(text), keeper_riddle()
  endings.py       ENDINGS dict (name -> (title, text)), is_ending(result),
                   show_ending(name)

@@ -11,12 +11,12 @@ import random
 import globalvariables as gv
 from printcommon import slow_print
 
-ENGINE_TRIES = 3
+ENGINE_TRIES = 4    # with the hints, 4 tries are always enough for 1-9
 
 
 def start_engine():
     """Challenge: the old car is frozen. The starter has a dial from 1 to 9
-    and only one setting works tonight. The player has 3 tries and gets a
+    and only one setting works tonight. The player has 4 tries and gets a
     hint after each wrong guess.
 
     Returns True if the engine starts, False if all tries are used.
