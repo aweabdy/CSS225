@@ -1,7 +1,7 @@
 ===============================================================================
  SIGNAL FROM ALA-TOO - Technical Documentation
  CSS-225 Final Project: Adventure Game Final Version
- Author: Abdyrakhman Raiapov            Date: November 23, 2026
+ Author: Abdyrakhman Raiapov            Date: December 1, 2026
  Course: CSS-225, National Louis University
 ===============================================================================
 
@@ -118,6 +118,7 @@ administrator who has to maintain it.
    - printcommon.DELAY = 0.02   -> set to 0 to print text instantly
    - globalvariables.STORM_HOURS = 6 -> more or less time before the storm
    - globalvariables.MAX_WRONG_ANSWERS = 3 -> riddle tries before the alarm
+   - globalvariables.BACK_COST = 1 -> hours lost each time the player goes back
 
  Troubleshooting:
    - "ModuleNotFoundError: No module named 'chapter1'": the files are not in
@@ -125,7 +126,10 @@ administrator who has to maintain it.
    - "'python' is not recognized": Python is not installed or not on PATH;
      try "py maingame.py" on Windows or reinstall Python with "Add to PATH".
    - Text appears too slowly: set DELAY = 0 in printcommon.py.
-   - To quit at any time: press Ctrl+C.
+   - To quit at any time: press Ctrl+C. The game catches it (and a closed
+     input stream, EOFError) and prints "Game closed" instead of an error.
+   - Riddle answers are checked without case, punctuation or a leading
+     "a"/"the", so "A Keyboard!" is accepted (challenges.clean_answer).
 
 
 -------------------------------------------------------------------------------
@@ -164,14 +168,15 @@ administrator who has to maintain it.
                route_text(), __str__()
 
  globalvariables.py
-   STORM_HOURS, MAX_WRONG_ANSWERS, PLAYER_NAME, FORWARD, BACK, ALARM
+   STORM_HOURS, MAX_WRONG_ANSWERS, BACK_COST, PLAYER_NAME,
+   FORWARD, BACK, ALARM
    player       the current game's Player object (a global variable)
    gVariables() creates a new Player, so every new game starts fresh
 
  printcommon.py   DELAY, slow_print(text), chapter_title(number, title),
                   show_status(), get_choice(options), storm_check()
  challenges.py    start_engine() (3 tries, higher/lower hints),
-                  RIDDLES list, keeper_riddle()
+                  RIDDLES list, clean_answer(text), keeper_riddle()
  endings.py       ENDINGS dict (name -> (title, text)), is_ending(result),
                   show_ending(name)
 
@@ -193,8 +198,12 @@ administrator who has to maintain it.
    2. The chapter's play() runs and returns a result.
    3. next_step() checks the result: an ending name ends the game; otherwise
       ROUTES gives the next chapter number.
-   4. The loop repeats, so the player can go forward and back as many
-      times as they like (no recursion), until an ending is reached.
+   3a. If the next chapter is an earlier one (going back), the storm timer
+      loses BACK_COST hours. This is done in one place, maingame.py, so
+      every way of going back is treated the same.
+   4. The loop repeats, so the player can go forward and back (no
+      recursion) until an ending is reached. Because going back costs
+      time, endless back-and-forth ends with the storm (gameover_storm).
 
  Story map (ROUTES):
    Chapter 1 --forward--> Chapter 2
@@ -216,6 +225,11 @@ administrator who has to maintain it.
    - The route the player took is shown at the end of each game.
    - Chapter 1 shows a short "back in the workshop" text when the player
      returns to it.
+   - Testing fixes (December 1, 2026): going back now costs one hour
+     (before, the player could walk back and forth forever and the storm
+     never came); Ctrl+C quits without an error message; riddle answers
+     like "A keyboard." are accepted; Chapter 4 greets the player
+     differently when they return after KEEPER agreed to help.
    - (Milestone 2) Chapter 1 has a challenge (starting the frozen car)
      that must be completed before Chapter 2, and Chapter 5 lets the
      player go back to Chapter 4.
@@ -234,6 +248,7 @@ administrator who has to maintain it.
 
  Hint for the best ending: replay the message, pack the battery and the
  rope, repair the drone, find the spare sensor, and get help from Bulut
- or KEEPER before you repair the antenna.
+ or KEEPER before you repair the antenna. Going back costs one hour of
+ the storm timer, so plan the route.
 
 ===============================================================================

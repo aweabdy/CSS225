@@ -47,9 +47,9 @@ def drive_down():
 
 def go_back_to_core():
     """Action 5: Nur can go back inside to Chapter 4 (for example, to search
-    the storage room for a spare sensor). The trip costs one hour."""
-    gv.player.lose_time(1)
-    slow_print("You hurry back down the stairs to the core room. The storm is one hour closer.")
+    the storage room for a spare sensor). Like every move back, the trip
+    costs one hour - maingame.py takes the hour off the storm timer."""
+    slow_print("You hurry back down the stairs to the core room.")
     return gv.BACK
 
 

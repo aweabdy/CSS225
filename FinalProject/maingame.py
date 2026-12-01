@@ -2,6 +2,7 @@
 # November 23, 2026
 # CSS-225 Final Project - Signal from Ala-Too
 # maingame.py - starts the game. Run this file: python maingame.py
+# Updated December 1, 2026: going back costs time; Ctrl+C quits cleanly.
 #
 # FINAL VERSION (Milestone 3 feedback): the main game file now holds the
 # logic that sends the player to different chapters. Each chapter only
@@ -73,18 +74,30 @@ def play_game():
             print("\nYour route: " + gv.player.route_text())
             return step
         announce_move(current, step)
+        if step < current:
+            # Going back is never free: every retreat costs one hour, so the
+            # player cannot walk back and forth forever before the storm.
+            gv.player.lose_time(gv.BACK_COST)
+            print("(Going back costs " + str(gv.BACK_COST) + " hour. Storm in "
+                  + str(gv.player.storm_timer) + " hour(s).)")
         current = step
 
 
 def main():
     print("SIGNAL FROM ALA-TOO")
     print("A text adventure in the Tian Shan mountains, 2087")
-    while True:
-        play_game()
-        again = input("\nPlay again? (y/n): ").strip().lower()
-        if again != "y":
-            printcommon.slow_print("Thank you for playing!")
-            break
+    print("(Type the number of an action and press Enter. Ctrl+C quits.)")
+    try:
+        while True:
+            play_game()
+            again = input("\nPlay again? (y/n): ").strip().lower()
+            if again != "y":
+                printcommon.slow_print("Thank you for playing!")
+                break
+    except (KeyboardInterrupt, EOFError):
+        # Ctrl+C (or a closed input) ends the game politely instead of
+        # showing a Python error message (a traceback).
+        print("\n\nGame closed. Thank you for playing!")
 
 
 if __name__ == "__main__":

@@ -50,8 +50,11 @@ def play():
         return "gameover_storm"
 
     chapter_title(4, "Inside the Core")
-    slow_print('"Inside, every screen showed the same five words: I AM PROTECTING HER NOW."')
-    slow_print("KEEPER has sealed Dr. Omurova inside the lab because of a radiation leak.")
+    if gv.player.keeper_ally:        # Nur came back after KEEPER agreed to help
+        slow_print('KEEPER: "Welcome back, Nur. The lab door is still open."')
+    else:
+        slow_print('"Inside, every screen showed the same five words: I AM PROTECTING HER NOW."')
+        slow_print("KEEPER has sealed Dr. Omurova inside the lab because of a radiation leak.")
 
     while True:
         show_status()

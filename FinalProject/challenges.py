@@ -48,12 +48,22 @@ def start_engine():
 # Each riddle is (question, list of accepted answers)
 RIDDLES = [
     ("I have keys but open no locks. I have space but no room. What am I?",
-     ["keyboard", "a keyboard"]),
+     ["keyboard", "computer keyboard"]),
     ("The more of me you take, the more you leave behind. What am I?",
      ["footsteps", "steps", "footprints"]),
     ("I can be cracked, made, told, and played. What am I?",
-     ["joke", "a joke"]),
+     ["joke"]),
 ]
+
+
+def clean_answer(text):
+    """Makes the riddle check forgiving: lowercase, no punctuation, no extra
+    spaces and no leading "a", "an" or "the". "A Keyboard!" -> "keyboard"."""
+    text = "".join(ch for ch in text.lower() if ch.isalnum() or ch == " ")
+    words = text.split()
+    if words and words[0] in ("a", "an", "the"):
+        words = words[1:]
+    return " ".join(words)
 
 
 def keeper_riddle():
@@ -61,7 +71,7 @@ def keeper_riddle():
     A wrong answer adds 1 to the player's wrong_answers counter."""
     question, answers = random.choice(RIDDLES)
     slow_print('KEEPER: "Security question. ' + question + '"')
-    answer = input("Your answer: ").strip().lower()
+    answer = clean_answer(input("Your answer: "))
 
     if answer in answers:
         slow_print('KEEPER: "Correct. Opening the gate."')
@@ -73,6 +83,8 @@ def keeper_riddle():
 
 if __name__ == "__main__":
     # Unit test: play both challenges on their own
+    assert clean_answer("  A Keyboard! ") == "keyboard"
+    assert clean_answer("the footsteps.") == "footsteps"
     gv.gVariables()
     print("Engine started:", start_engine())
     print("Riddle solved:", keeper_riddle(), "| wrong answers:", gv.player.wrong_answers)

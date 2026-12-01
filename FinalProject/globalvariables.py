@@ -11,6 +11,7 @@ from player import Player
 
 STORM_HOURS = 6         # hours before the snowstorm hits (from Milestone 1)
 MAX_WRONG_ANSWERS = 3   # third wrong answer to KEEPER's riddle sets off the alarm
+BACK_COST = 1           # hours lost every time Nur goes back to an earlier chapter
 PLAYER_NAME = "Nur"     # the player character
 
 # What a chapter's play() function can return. maingame.py looks these up
